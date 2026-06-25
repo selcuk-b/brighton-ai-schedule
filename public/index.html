@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brighton AI Builders Stage — Evolve 2026</title>
+<meta name="description" content="Live schedule for the Brighton AI Builders Stage at Evolve 2026, Brighton Centre, 26 June 2026">
+<meta name="theme-color" content="#0A0F1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0A0F1C;
+    --surface:#141B2D;
+    --surface-hover:#1A2340;
+    --border:#1E2A45;
+    --text:#F1F5F9;
+    --text-secondary:#8896B3;
+    --accent:#6C63FF;
+    --accent-glow:rgba(108,99,255,.15);
+    --live:#22D3EE;
+    --live-glow:rgba(34,211,238,.12);
+    --next:#F59E0B;
+    --done:#475569;
+    --section-talks:#818CF8;
+    --section-hack:#34D399;
+    --section-demos:#F472B6;
+    --section-net:#FBBF24;
+  }
+  html{font-size:16px;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,15,28,.92);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:1rem 1.25rem .75rem;
+  }
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:.35rem;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--live);
+    background:var(--live-glow);
+    border:1px solid rgba(34,211,238,.2);
+    border-radius:100px;padding:.25rem .65rem;
+  }
+  .badge-dot{
+    width:6px;height:6px;border-radius:50%;background:var(--live);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .event-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.35rem;font-weight:700;line-height:1.15;
+    margin-top:.35rem;
+  }
+  .event-title span{color:var(--accent)}
+  .event-meta{
+    font-size:.78rem;color:var(--text-secondary);margin-top:.3rem;
+    display:flex;flex-wrap:wrap;gap:.15rem .5rem;
+  }
+  .clock{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.5rem;font-weight:700;
+    color:var(--text);
+    letter-spacing:-.02em;
+    line-height:1;
+  }
+
+  /* Filter pills */
+  .filters{
+    display:flex;gap:.5rem;padding:.75rem 1.25rem;
+    overflow-x:auto;scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .filter-pill{
+    flex-shrink:0;
+    font-size:.75rem;font-weight:600;
+    padding:.4rem .85rem;border-radius:100px;
+    border:1px solid var(--border);
+    background:transparent;color:var(--text-secondary);
+    cursor:pointer;transition:all .2s;
+    white-space:nowrap;
+  }
+  .filter-pill:hover{border-color:var(--accent);color:var(--text)}
+  .filter-pill.active{
+    background:var(--accent-glow);border-color:var(--accent);color:var(--accent);
+  }
+
+  /* Schedule */
+  .schedule{padding:.5rem 1.25rem 6rem}
+  .section-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--text-secondary);
+    margin:1.5rem 0 .75rem;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .section-label::after{
+    content:'';flex:1;height:1px;background:var(--border);
+  }
+
+  /* Session card */
+  .session{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1rem 1rem 1rem 1.1rem;
+    margin-bottom:.65rem;
+    transition:all .25s;
+    overflow:hidden;
+  }
+  .session::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+    border-radius:3px 0 0 3px;
+    background:var(--done);
+    transition:background .3s;
+  }
+  .session.is-live{
+    border-color:rgba(34,211,238,.25);
+    background:linear-gradient(135deg,rgba(34,211,238,.06),var(--surface));
+    box-shadow:0 0 30px rgba(34,211,238,.06);
+  }
+  .session.is-live::before{background:var(--live)}
+  .session.is-next{border-color:rgba(245,158,11,.2)}
+  .session.is-next::before{background:var(--next)}
+  .session.is-done{opacity:.5}
+  .session.is-done::before{background:var(--done)}
+  .session.is-upcoming::before{background:var(--accent)}
+
+  .session-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+  .session-time{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.72rem;font-weight:700;
+    color:var(--text-secondary);
+    white-space:nowrap;
+    flex-shrink:0;
+    min-width:5.5rem;
+  }
+  .session.is-live .session-time{color:var(--live)}
+  .session.is-next .session-time{color:var(--next)}
+
+  .live-badge,.next-badge{
+    font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:.15rem .5rem;border-radius:100px;
+    display:inline-flex;align-items:center;gap:.3rem;
+    flex-shrink:0;
+  }
+  .live-badge{color:var(--live);background:var(--live-glow);border:1px solid rgba(34,211,238,.25)}
+  .live-badge .dot{width:5px;height:5px;border-radius:50%;background:var(--live);animation:pulse 2s ease-in-out infinite}
+  .next-badge{color:var(--next);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)}
+
+  .session-title{
+    font-size:.92rem;font-weight:600;line-height:1.35;
+    margin-top:.4rem;
+  }
+  .session-speaker{
+    font-size:.8rem;color:var(--text-secondary);margin-top:.3rem;
+    display:flex;align-items:center;gap:.35rem;
+  }
+  .company-tag{
+    font-size:.68rem;font-weight:600;
+    color:var(--accent);
+    background:var(--accent-glow);
+    padding:.1rem .45rem;border-radius:4px;
+  }
+  .session-desc{
+    font-size:.78rem;color:var(--text-secondary);
+    line-height:1.5;margin-top:.45rem;
+    display:none;
+  }
+  .session.expanded .session-desc{display:block}
+
+  .expand-hint{
+    font-size:.7rem;color:var(--done);margin-top:.35rem;
+    cursor:pointer;
+  }
+
+  /* Bottom bar */
+  .bottom-bar{
+    position:fixed;bottom:0;left:0;right:0;
+    background:rgba(10,15,28,.95);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-top:1px solid var(--border);
+    padding:.65rem 1.25rem calc(.65rem + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    z-index:100;
+  }
+  .bottom-bar span{
+    font-size:.72rem;color:var(--text-secondary);font-weight:500;
+  }
+  .bottom-logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:.78rem;
+    color:var(--accent);
+  }
+
+  /* Tap state */
+  .session{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .session:active{transform:scale(.985)}
+
+  /* Desktop */
+  @media(min-width:640px){
+    .schedule{max-width:520px;margin:0 auto}
+    .header{text-align:center}
+    .header-top{justify-content:center}
+    .filters{justify-content:center}
+    .event-meta{justify-content:center}
+  }
+
+  /* Reduced motion */
+  @media(prefers-reduced-motion:reduce){
+    .badge-dot,.live-badge .dot{animation:none}
+    .session{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div>
+      <div class="badge"><span class="badge-dot"></span> Live Schedule</div>
+      <h1 class="event-title"><span>Brighton AI</span> Builders Stage</h1>
+      <div class="event-meta">
+        <span>Evolve 2026</span>
+        <span>·</span>
+        <span>Fri 26 June</span>
+        <span>·</span>
+        <span>Brighton Centre</span>
+      </div>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+</header>
+
+<nav class="filters" id="filters">
+  <button class="filter-pill active" data-filter="all">All</button>
+  <button class="filter-pill" data-filter="talks">Talks</button>
+  <button class="filter-pill" data-filter="hackathon">Hackathon</button>
+  <button class="filter-pill" data-filter="demos">AI Demos</button>
+  <button class="filter-pill" data-filter="networking">Networking</button>
+</nav>
+
+<main class="schedule" id="schedule"></main>
+
+<footer class="bottom-bar">
+  <span>Powered by</span>
+  <span class="bottom-logo">Brighton AI</span>
+</footer>
+
+<script>
+const SESSIONS = [
+  {
+    id:'welcome',
+    time:'10:40 – 11:00',
+    start:'10:40', end:'11:00',
+    title:'Doors Open & Welcome',
+    speaker:'Rose',
+    company:'Brighton AI',
+    desc:'Quick hello, settling the room, run-through of the day, and introductions.',
+    section:'talks'
+  },
+  {
+    id:'brain',
+    time:'11:00 – 11:30',
+    start:'11:00', end:'11:30',
+    title:'Build Your AI Brain',
+    speaker:'Karla Fernandes',
+    company:'Create With',
+    desc:'Build your own AI brain — no coding. Organise ideas, capture knowledge, make AI useful day to day.',
+    section:'talks'
+  },
+  {
+    id:'test',
+    time:'11:30 – 12:00',
+    start:'11:30', end:'12:00',
+    title:'"Just Test It" Is the Worst Advice in Tech Right Now',
+    speaker:'Oana May',
+    company:'Create With',
+    desc:'Testing ideas without the right thinking can send you the wrong way. Moving from early uncertainty to a stronger business idea.',
+    section:'talks'
+  },
+  {
+    id:'hackathon',
+    time:'12:00 – 13:00',
+    start:'12:00', end:'13:00',
+    title:'Hackathon Showcase & Charity Presentations',
+    speaker:'Zoe & Harold Dijkstra',
+    company:'Brighton AI',
+    desc:'Charities overview, how the hackathon was run, then winners present their solutions.',
+    section:'hackathon'
+  },
+  {
+    id:'d1',
+    time:'13:00 – 13:15',
+    start:'13:00', end:'13:15',
+    title:'Synthetic Humans — Your Customers, Synthesised',
+    speaker:'Alex Street',
+    company:'Sunzu.ai',
+    desc:'Synthetic humans for user research. Ask customers questions, get answers in seconds.',
+    section:'demos'
+  },
+  {
+    id:'d2',
+    time:'13:20 – 13:35',
+    start:'13:20', end:'13:35',
+    title:'Using AI to Supercharge Your Marketing',
+    speaker:'Simon Dixon',
+    company:'Inkie',
+    desc:'A month of social and blog content: planned, designed, scheduled. Claude, Nano Banana, Perplexity, Apify, Inkie.',
+    section:'demos'
+  },
+  {
+    id:'d3',
+    time:'13:40 – 13:55',
+    start:'13:40', end:'13:55',
+    title:'Publish with Confidence, Not Hope',
+    speaker:'Josep M Felip',
+    company:'Amplfyr',
+    desc:'Content that gets found, cited and trusted by AI and search.',
+    section:'demos'
+  },
+  {
+    id:'d4',
+    time:'14:00 – 14:15',
+    start:'14:00', end:'14:15',
+    title:'Tell Me What\'s Wrong With Me!',
+    speaker:'Sophie Boulderstone',
+    company:'Inkie',
+    desc:'Base44 quizzes that self-qualify customers.',
+    section:'demos'
+  },
+  {
+    id:'d5',
+    time:'14:20 – 14:35',
+    start:'14:20', end:'14:35',
+    title:'AI for Global Digital Growth & Market Entry',
+    speaker:'Sarah Carroll',
+    company:'Grow Global',
+    desc:'Grow Global AI and Ask Marco — understanding new markets, smarter market entry.',
+    section:'demos'
+  },
+  {
+    id:'d6',
+    time:'14:40 – 14:55',
+    start:'14:40', end:'14:55',
+    title:'Meet Your AI Product Discovery Partner',
+    speaker:'Rhys',
+    company:'Anika AI',
+    desc:'Voice-first product discovery. Scopes, researches, interviews and analyses on its own.',
+    section:'demos'
+  },
+  {
+    id:'d7',
+    time:'15:00 – 15:15',
+    start:'15:00', end:'15:15',
+    title:'CoCreate Your Life with AI',
+    speaker:'Lorena Samuel Barros',
+    company:'CoCreate Hub',
+    desc:'AI as a partner for smarter business and better decisions.',
+    section:'demos'
+  },
+  {
+    id:'d8',
+    time:'15:20 – 15:35',
+    start:'15:20', end:'15:35',
+    title:'Turning Sales Conversations into Coaching Intelligence',
+    speaker:'Ben Bennett',
+    company:'DemandIntel',
+    desc:'Analyses sales and service calls. Spots trends, supports better coaching.',
+    section:'demos'
+  },
+  {
+    id:'d9',
+    time:'15:40 – 15:55',
+    start:'15:40', end:'15:55',
+    title:'PEARLos: High-Performance AI Computing for SMEs',
+    speaker:'Andy Forrester',
+    company:'HypeAccelerator Solutions',
+    desc:'GPU-accelerated computing made simpler for SMEs building AI and ML.',
+    section:'demos'
+  },
+  {
+    id:'d10',
+    time:'16:00 – 16:15',
+    start:'16:00', end:'16:15',
+    title:'AI-Powered Compliance & Training for SMEs',
+    speaker:'James Sweeney',
+    company:'Enlytning',
+    desc:'Auto-updates policies and training when laws change.',
+    section:'demos'
+  },
+  {
+    id:'keynote',
+    time:'16:20 – 16:40',
+    start:'16:20', end:'16:40',
+    title:'Opening the Floodgates: Building a Movement of Women Tech Founders',
+    speaker:'Máirín Murray',
+    company:'TechFoundHer',
+    desc:'Helping more women start, build and scale tech startups with AI and no-code.',
+    section:'talks'
+  },
+  {
+    id:'networking',
+    time:'16:40 onwards',
+    start:'16:40', end:'23:59',
+    title:'Demo Drop-ins, Q&A & Networking',
+    speaker:'Everyone',
+    company:'Brighton AI',
+    desc:'Relaxed wrap-up. Revisit tools, talk to demoers, and network.',
+    section:'networking'
+  }
+];
+
+const SECTION_LABELS = {
+  talks: 'Morning Talks',
+  hackathon: 'Hackathon',
+  demos: 'AI Demo Showcase & Q&A',
+  networking: 'Networking'
+};
+
+function parseTime(t) {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function getNow() {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+function getStatus(s) {
+  const now = getNow();
+  const start = parseTime(s.start);
+  const end = parseTime(s.end);
+  if (now >= start && now < end) return 'live';
+  if (now < start) return 'upcoming';
+  return 'done';
+}
+
+function findNext() {
+  const now = getNow();
+  for (const s of SESSIONS) {
+    if (parseTime(s.start) > now) return s.id;
+  }
+  return null;
+}
+
+let activeFilter = 'all';
+let expandedId = null;
+
+function render() {
+  const el = document.getElementById('schedule');
+  const nextId = findNext();
+  let html = '';
+  let lastSection = '';
+  const filtered = activeFilter === 'all'
+    ? SESSIONS
+    : SESSIONS.filter(s => s.section === activeFilter);
+
+  for (const s of filtered) {
+    if (s.section !== lastSection) {
+      html += `<div class="section-label">${SECTION_LABELS[s.section]}</div>`;
+      lastSection = s.section;
+    }
+    const status = getStatus(s);
+    const isNext = status === 'upcoming' && s.id === nextId;
+    let cls = 'session';
+    if (status === 'live') cls += ' is-live';
+    else if (isNext) cls += ' is-next';
+    else if (status === 'done') cls += ' is-done';
+    else cls += ' is-upcoming';
+    if (expandedId === s.id) cls += ' expanded';
+
+    let badge = '';
+    if (status === 'live') badge = '<span class="live-badge"><span class="dot"></span> Now</span>';
+    else if (isNext) badge = '<span class="next-badge">Up Next</span>';
+
+    html += `
+      <div class="${cls}" data-id="${s.id}" onclick="toggle('${s.id}')">
+        <div class="session-top">
+          <span class="session-time">${s.time}</span>
+          ${badge}
+        </div>
+        <div class="session-title">${s.title}</div>
+        <div class="session-speaker">
+          ${s.speaker}
+          <span class="company-tag">${s.company}</span>
+        </div>
+        <div class="session-desc">${s.desc}</div>
+      </div>
+    `;
+  }
+  el.innerHTML = html;
+
+  // Auto-scroll to live session
+  const live = document.querySelector('.is-live') || document.querySelector('.is-next');
+  if (live && !window._scrolledOnce) {
+    setTimeout(() => live.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    window._scrolledOnce = true;
+  }
+}
+
+function toggle(id) {
+  expandedId = expandedId === id ? null : id;
+  render();
+}
+
+function updateClock() {
+  const d = new Date();
+  const h = String(d.getHours()).padStart(2, '0');
+  const m = String(d.getMinutes()).padStart(2, '0');
+  document.getElementById('clock').textContent = `${h}:${m}`;
+}
+
+// Filters
+document.getElementById('filters').addEventListener('click', e => {
+  const pill = e.target.closest('.filter-pill');
+  if (!pill) return;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  activeFilter = pill.dataset.filter;
+  window._scrolledOnce = false;
+  render();
+});
+
+// Init
+updateClock();
+render();
+setInterval(updateClock, 10000);
+setInterval(render, 30000);
+</script>
+</body>
+</html>
